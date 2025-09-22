@@ -1,0 +1,172 @@
+.wcu-container {
+  font-family: "Helvetica", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem clamp(1rem, 5vw, 4rem);
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.wcu-container h2 {
+  text-align: center;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  margin-bottom: 2rem;
+  color: #333;
+  position: relative;
+}
+
+.wcu-container h2:after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+  border-radius: 2px;
+}
+
+.wcu-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.wcu-image {
+  width: min(100%, 400px);
+  border-radius: 20px;
+  overflow: hidden;
+  order: 2;
+}
+
+.wcu-image img {
+  width: 1500px;
+  height: 500px;
+  display: block;
+  border-radius: 20px;
+  transition: transform 0.5s ease;
+}
+
+.wcu-image:hover img {
+  transform: scale(1.05);
+}
+
+.wcu-cards-left,
+.wcu-cards-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.wcu-cards-left {
+  order: 1;
+}
+
+.wcu-cards-right {
+  order: 3;
+}
+
+.wcu-card {
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #ff6b6b;
+}
+
+.wcu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.wcu-card .icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.wcu-card .icon svg {
+  width: 24px;
+  height: 24px;
+  fill: white;
+}
+
+.wcu-card h3 {
+  font-size: 1.4rem;
+  margin: 0 0 1rem;
+  color: #333;
+}
+
+.wcu-card p {
+  margin: 0;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* Desktop layout */
+@media (min-width: 1024px) {
+  .wcu-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wcu-cards-left,
+  .wcu-cards-right {
+    flex: 0 0 28%;
+  }
+
+  .wcu-image {
+    flex: 0 0 40%;
+    max-width: 400px;
+    order: 2;
+  }
+
+  .wcu-cards-left {
+    order: 1;
+  }
+
+  .wcu-cards-right {
+    order: 3;
+  }
+}
+
+/* Tablet layout */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wcu-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+  }
+
+  .wcu-image {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    justify-self: center;
+    max-width: 500px;
+  }
+
+  .wcu-cards-left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .wcu-cards-right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

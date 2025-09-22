@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+
+/* Custom Keyframes */
+@keyframes text {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 200px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes textReverse {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: -200px;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Add custom animation utilities */
+.animate-text {
+  animation: text 6s linear infinite;
+ 
+}
+
+.animate-text-reverse {
+  animation: textReverse 6s linear infinite;
+}
+
+/* styles/AboutPage.css */
+
+/* Glass morphism effect for mission/vision cards */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+}
+
+.glass-slide {
+  z-index: 1;
+}
+
+/* Enhanced Timeline Section */
+.timeline-section {
+  position: relative;
+  min-height: 100vh;
+}
+
+.journey-path {
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+/* Connector lines for timeline */
+.timeline-item:not(:last-child):after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, #93c5fd, #d8b4fe);
+  z-index: 1;
+}
+
+/* Responsive adjustments for timeline */
+@media (max-width: 768px) {
+  .journey-path {
+    display: none;
+  }
+  
+  .timeline-item:not(:last-child):after {
+    left: 2rem;
+  }
+  
+  .timeline-item {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Animation for timeline items */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.timeline-item {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Hover effects for timeline cards */
+.timeline-item .bg-white {
+  transition: all 0.3s ease;
+}
+
+.timeline-item .bg-white:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Mission and Vision icons */
+.mission-icon, .vision-icon {
+  transition: all 0.3s ease;
+}
+
+.mission-card:hover .mission-icon {
+  transform: rotate(10deg) scale(1.1);
+  background-color: #dbeafe !important;
+}
+
+.vision-card:hover .vision-icon {
+  transform: rotate(-10deg) scale(1.1);
+  background-color: #e9d5ff !important;
+}
+
+/* CTA section */
+.cta-section button {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.7s ease;
+}
+
+.cta-section button:hover::before {
+  left: 100%;
+}
+
+/* Background elements for mission/vision section */
+.mission-vision-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(162, 182, 255, 0.15);
+  border-radius: 50%;
+  filter: blur(40px);
+  z-index: 0;
+}
+
+/* Timeline Items Alignment Fix */
+.timeline-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .timeline-item {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  /* Odd items: content left, icon center, empty right */
+  .timeline-item:nth-child(odd) .content-left {
+    order: 1;
+  }
+  .timeline-item:nth-child(odd) .timeline-icon {
+    order: 2;
+  }
+  .timeline-item:nth-child(odd) .content-right {
+    order: 3;
+  }
+
+  /* Even items: empty left, icon center, content right */
+  .timeline-item:nth-child(even) .content-left {
+    order: 1;
+  }
+  .timeline-item:nth-child(even) .timeline-icon {
+    order: 2;
+  }
+  .timeline-item:nth-child(even) .content-right {
+    order: 3;
+  }
+}
